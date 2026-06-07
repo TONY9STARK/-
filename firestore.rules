@@ -1,0 +1,98 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny Catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Common pure helpers (no DB reads)
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Entity Validations
+
+    function isValidSavedPrompt(data) {
+      return data.userId == request.auth.uid
+        && data.promptId is string && data.promptId.size() <= 200
+        && data.createdAt != null;
+    }
+
+    function isValidCollection(data) {
+      return data.userId == request.auth.uid
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.promptIds is list && data.promptIds.size() <= 500;
+    }
+
+    function isValidUserHistory(data) {
+      return data.userId == request.auth.uid
+        && data.promptId is string && data.promptId.size() <= 200
+        && data.createdAt != null;
+    }
+
+    // Collection matches
+
+    match /saves/{saveId} {
+      allow read: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn()
+        && isValidId(saveId)
+        && isValidSavedPrompt(incoming());
+      
+      allow delete: if isSignedIn()
+        && existing().userId == request.auth.uid;
+    }
+
+    match /collections/{collectionId} {
+      allow read: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn()
+        && isValidId(collectionId)
+        && isValidCollection(incoming());
+      
+      allow update: if isSignedIn()
+        && existing().userId == request.auth.uid
+        && incoming().userId == request.auth.uid
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'promptIds'])
+        );
+      
+      allow delete: if isSignedIn()
+        && existing().userId == request.auth.uid;
+    }
+
+    match /history/{historyId} {
+      allow read: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn()
+        && isValidId(historyId)
+        && isValidUserHistory(incoming());
+      
+      allow delete: if isSignedIn()
+        && existing().userId == request.auth.uid;
+    }
+
+    // Public copies counter path
+    match /prompt_copies/{promptId} {
+      allow read: if true;
+      allow create, update: if isValidId(promptId)
+        && incoming().count is int;
+    }
+  }
+}

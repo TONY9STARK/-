@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FFFDF5;
+  --color-ink: #0A0A0A;
+  --color-accent: #FFE600;
+  
+  --color-brutal-pink: #FF4D8D;
+  --color-brutal-cyan: #00E0D5;
+  --color-brutal-lime: #C6FF3D;
+  
+  --font-space-mono: "Space Mono", Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FFFDF5;
+    color: #0A0A0A;
+    scroll-behavior: smooth;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body {
+    background-color: #FFFDF5;
+    color: #0A0A0A;
+    min-height: 100vh;
+    border: 10px solid #0A0A0A; /* Classic Bold Frame */
+  }
+
+  /* Set up language-specific global font families */
+  html[dir="rtl"] {
+    font-family: "Tajawal", "Space Grotesk", system-ui, sans-serif;
+  }
+  html[dir="ltr"] {
+    font-family: "Space Grotesk", "Tajawal", system-ui, sans-serif;
+  }
+
+  /* Headings handling - High Impact Bold Typography values */
+  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6 {
+    font-family: "Tajawal", "Space Grotesk", system-ui, sans-serif;
+    font-weight: 950;
+    letter-spacing: -0.03em;
+  }
+  html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3, html[dir="ltr"] h4, html[dir="ltr"] h5, html[dir="ltr"] h6 {
+    font-family: "Archivo", "Space Grotesk", system-ui, sans-serif;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+  }
+}
+
+@layer utilities {
+  .brutal-border {
+    border: 2px solid #0A0A0A;
+    @media (min-width: 768px) {
+      border-width: 3px;
+    }
+  }
+
+  .brutal-shadow {
+    box-shadow: 3.5px 3.5px 0 #0A0A0A;
+    @media (min-width: 768px) {
+      box-shadow: 6px 6px 0 #0A0A0A;
+    }
+  }
+
+  .brutal-shadow-sm {
+    box-shadow: 2.5px 2.5px 0 #0A0A0A;
+    @media (min-width: 768px) {
+      box-shadow: 4px 4px 0 #0A0A0A;
+    }
+  }
+
+  .brutal-shadow-lg {
+    box-shadow: 5px 5px 0 #0A0A0A;
+    @media (min-width: 768px) {
+      box-shadow: 8px 8px 0 #0A0A0A;
+    }
+  }
+
+  /* Reusable neo-brutal components */
+  .brutal-card {
+    border: 2px solid #0A0A0A;
+    background-color: #FFFDF5;
+    box-shadow: 3.5px 3.5px 0 #0A0A0A;
+    border-radius: 0px !important;
+    transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+    @media (min-width: 768px) {
+      border-width: 3px;
+      box-shadow: 6px 6px 0 #0A0A0A;
+    }
+  }
+  .brutal-card:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2.5px 2.5px 0 #0A0A0A;
+    @media (min-width: 768px) {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0 #0A0A0A;
+    }
+  }
+
+  .brutal-card-static {
+    border: 2px solid #0A0A0A;
+    background-color: #FFFDF5;
+    box-shadow: 3.5px 3.5px 0 #0A0A0A;
+    border-radius: 0px !important;
+    @media (min-width: 768px) {
+      border-width: 3px;
+      box-shadow: 6px 6px 0 #0A0A0A;
+    }
+  }
+
+  /* Standard Button */
+  .brutal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    border: 2px solid #0A0A0A;
+    box-shadow: 3.5px 3.5px 0 #0A0A0A;
+    border-radius: 0px !important;
+    transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out, background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+    cursor: pointer;
+    padding: 0.6rem 1.2rem;
+    text-transform: uppercase;
+    @media (min-width: 768px) {
+      border-width: 3px;
+      box-shadow: 6px 6px 0 #0A0A0A;
+      padding: 0.75rem 1.5rem;
+    }
+  }
+  .brutal-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2.5px 2.5px 0 #0A0A0A;
+    @media (min-width: 768px) {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0 #0A0A0A;
+    }
+  }
+  .brutal-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1.5px 1.5px 0 #0A0A0A;
+    @media (min-width: 768px) {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 #0A0A0A;
+    }
+  }
+
+  /* Specific color buttons */
+  .brutal-btn-primary {
+    background-color: #FFE600;
+    color: #0A0A0A;
+  }
+  .brutal-btn-primary:hover {
+    background-color: #0A0A0A;
+    color: #FFE600;
+  }
+
+  .brutal-btn-secondary {
+    background-color: #FFFDF5;
+    color: #0A0A0A;
+  }
+  .brutal-btn-secondary:hover {
+    background-color: #0A0A0A;
+    color: #FFFDF5;
+  }
+
+  .brutal-btn-pink {
+    background-color: #FF4D8D;
+    color: #000;
+  }
+  .brutal-btn-pink:hover {
+    background-color: #0A0A0A;
+    color: #FF4D8D;
+  }
+
+  .brutal-btn-cyan {
+    background-color: #00E0D5;
+    color: #000;
+  }
+  .brutal-btn-cyan:hover {
+    background-color: #0A0A0A;
+    color: #00E0D5;
+  }
+
+  /* Form Inputs */
+  .brutal-input {
+    border: 2px solid #0A0A0A;
+    background-color: #FFFDF5;
+    padding: 0.6rem 0.8rem;
+    color: #0A0A0A;
+    font-weight: 600;
+    box-shadow: 2.5px 2.5px 0 #0A0A0A;
+    border-radius: 0px !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    @media (min-width: 768px) {
+      border-width: 3px;
+      padding: 0.75rem 1rem;
+      box-shadow: 4px 4px 0 #0A0A0A;
+    }
+  }
+  .brutal-input:focus {
+    outline: none;
+    transform: translate(-1px, -1px);
+    box-shadow: 3.5px 3.5px 0 #0A0A0A;
+    @media (min-width: 768px) {
+      box-shadow: 5px 5px 0 #0A0A0A;
+    }
+  }
+
+  /* Keyboard accessible outlines */
+  *:focus-visible {
+    outline: 3px solid #0A0A0A !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Custom pattern backgrounds */
+  .bg-stripes {
+    background-color: #0a0a0a;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 230, 0, 0.4) 10px, rgba(255, 230, 0, 0.4) 20px);
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(#0A0A0A 20%, transparent 20%);
+    background-size: 16px 16px;
+    background-color: #FFFDF5;
+  }
+
+  /* Utility to hide scrollbars while preserving native horizontal swipe and scroll */
+  .scrollbar-none {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+}

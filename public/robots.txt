@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Canonical Sitemap Location
+Sitemap: https://ai-prompt-vault-example.netlify.app/sitemap.xml

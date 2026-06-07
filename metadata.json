@@ -1,0 +1,6 @@
+{
+  "name": "مخزن الأوامر | Command Store",
+  "description": "منصة مخزن الأوامر (Command Store) - البوابة العربية والعالمية الأولى لأوامر الذكاء الاصطناعي الجاهزة والمعدلة مجاناً لتوليد الصور والكتابة والبرمجة مع اختبار ذكاء.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

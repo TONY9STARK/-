@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "SavedPrompt": {
+      "title": "SavedPrompt",
+      "description": "A saved/bookmarked prompt for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The user's unique ID" },
+        "promptId": { "type": "string", "description": "The unique prompt ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the prompt was saved" }
+      },
+      "required": ["userId", "promptId", "createdAt"]
+    },
+    "Collection": {
+      "title": "Collection",
+      "description": "A custom user collection to organize saved prompts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The collection's unique ID" },
+        "userId": { "type": "string", "description": "The owner's unique ID" },
+        "name": { "type": "string", "description": "The collection's custom name" },
+        "promptIds": { "type": "array", "description": "List of prompt IDs inside this collection" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the collection was created" }
+      },
+      "required": ["id", "userId", "name", "promptIds", "createdAt"]
+    },
+    "UserHistory": {
+      "title": "UserHistory",
+      "description": "User history of copied prompts",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The user's unique ID" },
+        "promptId": { "type": "string", "description": "The prompt ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the prompt was copied" }
+      },
+      "required": ["userId", "promptId", "createdAt"]
+    },
+    "PromptCopy": {
+      "title": "PromptCopy",
+      "description": "Counter for a public prompt's total copied actions",
+      "type": "object",
+      "properties": {
+        "count": { "type": "integer", "description": "Number of times this prompt was copied" }
+      },
+      "required": ["count"]
+    }
+  },
+  "firestore": {
+    "/saves/{saveId}": {
+      "schema": "SavedPrompt",
+      "description": "List of user saved prompts"
+    },
+    "/collections/{collectionId}": {
+      "schema": "Collection",
+      "description": "Custom collections of saved prompts"
+    },
+    "/history/{historyId}": {
+      "schema": "UserHistory",
+      "description": "Copy history of users"
+    },
+    "/prompt_copies/{promptId}": {
+      "schema": "PromptCopy",
+      "description": "Public copy counters for prompts"
+    }
+  }
+}

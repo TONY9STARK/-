@@ -1,0 +1,3 @@
+# Google AdSense Publisher Account Verification Verification Scope
+# Replace the placeholder values below with your specific approved publisher IDs
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

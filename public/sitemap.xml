@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Layout Index -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <!-- Main Prompt Library Catalog -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/prompts</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <!-- Interactive logic IQ test -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/iq-test</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- SEO Blog Articles listing -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/blog</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Static About corporate info -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/about</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Interactive Contact envelope form -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/contact</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Legal Privacy policy cookies statement -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/privacy</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- Legal terms of service -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/terms</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <!-- Seed details: Cinematic Synthwave Street prompt -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/prompt/cinematic-synthwave-street</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Seed details: React state machine helper -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/prompt/react-state-machine-reducer-generator</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Seed details: Feynman study strategy -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/prompt/feynman-technique-explainer</loc>
+    <lastmod>2026-06-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- SEO Guide: Art of precision prompting -->
+  <url>
+    <loc>https://ai-prompt-vault-example.netlify.app/blog/art-of-precision-prompting</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
